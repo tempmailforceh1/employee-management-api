@@ -45,7 +45,7 @@ app.get("/employees", (req, res) => {
 app.get("/employees/:id", (req, res) => {
   const id = Number(req.params.id);
 
-  const employee = employees.find((emp) => emp.id === id);
+  const employee = employees.find((emp) => emp.id = id);
 
   if (!employee) {
     return res.status(404).json({
