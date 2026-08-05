@@ -90,6 +90,26 @@ TODO APIs
 
 // TODO
 app.put("/employees/:id", (req, res) => {
+  const id=parseint(req.params.id);
+  const updateddata=req.body;
+  const employee=employees.find(emp=>emp.id==id);
+  if(!employee){
+    return res.status(404).json({
+      message:"Employee not found"
+    })
+  }
+  employee.name=updateddata.name||employee.name;
+  employee.email=updateddata.email||employee.email;
+  employee.department=updateddata.department||employee.department;
+  employee.salary=updateddata.salary||employee.salary;
+  res.status(200).json({
+    message: "Employee updated successfully",
+    employee
+  });
+return res.status(200).json({
+    message: "Employee updated successfully",
+    employee: employee,
+  });
   // TODO:
   // 1. Find employee
   // 2. Validate request body
