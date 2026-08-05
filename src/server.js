@@ -45,8 +45,8 @@ app.get("/employees", (req, res) => {
 app.get("/employees/:id", (req, res) => {
   const id = Number(req.params.id);
 
-  const employee = employees.find((emp) => emp.id = id);
 
+  const employee = employees.find((emp) => emp.id == id);
   if (!employee) {
     return res.status(404).json({
       message: "Employee not found",
@@ -90,11 +90,33 @@ TODO APIs
 
 // TODO
 app.put("/employees/:id", (req, res) => {
-  // TODO:
-  // 1. Find employee
-  // 2. Validate request body
-  // 3. Update employee
-  // 4. Return updated employee
+  const id=parseInt(req.params.id);
+  if(isNaN(id)){
+    return res.status(404).json({
+      message:"Invalid employee id"
+    })
+  }
+  const updateddata=req.body;
+  if(updateddata.salary <=0 || typeof updateddata.salary !== "number"){
+    return res.status(400).json({
+      message:"Salary must be a positive number"
+    })
+  }
+  const employee=employees.find(emp=>emp.id==id);
+  if(!employee){
+    return res.status(404).json({
+      message:"Employee not found"
+    })
+  }
+  employee.name=updateddata.name||employee.name;
+  employee.email=updateddata.email||employee.email;
+  employee.department=updateddata.department||employee.department;
+  employee.salary=updateddata.salary||employee.salary;
+
+return res.status(200).json({
+    message: "Employee updated successfully",
+    employee: employee,
+  });
 
   res.status(501).json({
     message: "TODO: Implement Update Employee API",
