@@ -141,11 +141,11 @@ The following endpoints are intentionally left unimplemented for contributors.
  
 # Contributing
 
-Contributions are welcome.
+Contributions are welcome for internal team only.
 
 Steps:
 
-1. Fork the repository
+1. Clone the repository
 2. Create a feature branch
 
 ```bash
