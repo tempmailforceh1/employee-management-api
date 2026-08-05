@@ -1,0 +1,6 @@
+{
+  "name":"employee-management-api",
+  "version":"1.0.0",
+  "scripts":{"start":"node src/server.js"},
+  "dependencies":{"express":"^4.19.2"}
+}
