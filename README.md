@@ -138,19 +138,18 @@ The following endpoints are intentionally left unimplemented for contributors.
 - Dashboard Analytics
 
 ---
-
+ 
 # Contributing
 
-Contributions are welcome.
+Contributions are welcome for internal team only.
 
 Steps:
 
-1. Fork the repository
+1. Clone the repository
 2. Create a feature branch
 
 ```bash
 git checkout -b feature/update-employee
-```
 
 3. Commit your changes
 
@@ -219,3 +218,5 @@ This project is licensed under the MIT License.
 ---
 
 Made with ❤️ using Node.js and Express.js.
+
+This file is a documentaion for this project
