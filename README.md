@@ -138,7 +138,7 @@ The following endpoints are intentionally left unimplemented for contributors.
 - Dashboard Analytics
 
 ---
-
+ 
 # Contributing
 
 Contributions are welcome.
@@ -150,7 +150,6 @@ Steps:
 
 ```bash
 git checkout -b feature/update-employee
-```
 
 3. Commit your changes
 
